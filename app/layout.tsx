@@ -1,6 +1,7 @@
 import "./globals.css";
 // import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
+import { CartProvider } from "./context/CartContext";
 import { Playfair_Display, Lato } from 'next/font/google'
 
 const playfair = Playfair_Display({
@@ -23,7 +24,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <ClerkProvider>
       <html lang="en" className={`${playfair.variable} ${lato.variable}`}>
-        <body>{children}</body>
+        <body>
+          <ClerkProvider>
+            <CartProvider>
+              {children}
+            </CartProvider>
+          </ClerkProvider>
+        </body>
       </html>
     </ClerkProvider>
   )

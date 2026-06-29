@@ -3,11 +3,20 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { FiSearch } from "react-icons/fi";
+import Link from "next/link";
 
 import {
   UserButton,
   useUser,
 } from "@clerk/nextjs";
+
+import {
+  useCart,
+} from "../context/CartContext";
+
+import {
+  FiShoppingBag,
+} from "react-icons/fi";
 
 
 export default function Navbar({ setSearchQuery }: any) {
@@ -18,6 +27,7 @@ export default function Navbar({ setSearchQuery }: any) {
 
 
   const { user } = useUser();
+  const { cart } = useCart();
 
   // Scroll blur
   useEffect(() => {
@@ -63,7 +73,43 @@ export default function Navbar({ setSearchQuery }: any) {
 
         {/* RIGHT SIDE */}
         <div className="flex items-center gap-4">
-  
+
+          {user && (
+
+            <Link
+              href="/cart"
+              className="relative"
+            >
+
+              <UserButton />
+
+              {cart.length > 0 && (
+
+                <div
+                  className="
+          absolute
+          -top-2
+          -right-2
+          bg-red-600
+          text-white
+          text-[10px]
+          w-5
+          h-5
+          rounded-full
+          flex
+          items-center
+          justify-center
+          "
+                >
+                  {cart.length}
+                </div>
+
+              )}
+
+            </Link>
+
+          )}
+
           {/* DESKTOP SEARCH INPUT */}
           <form
             onSubmit={handleSearch}
@@ -138,28 +184,6 @@ export default function Navbar({ setSearchQuery }: any) {
             </button>
           </form>
         </div>
-      </div>
-
-      {/* ACCOUNT */}
-      <div className="hidden md:flex items-center gap-3">
-
-        {user ? (
-          <>
-            <span className="text-white text-sm">
-              Hello {user.firstName}
-            </span>
-
-            <UserButton />
-          </>
-        ) : (
-          <button
-            className="text-white"
-            onClick={() => window.location.href = "/sign-in"}
-          >
-            Account
-          </button>
-        )}
-
       </div>
 
       {/* MOBILE MENU */}

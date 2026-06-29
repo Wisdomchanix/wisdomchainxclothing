@@ -13,6 +13,9 @@ export default function ProductDetails({ product }: any) {
     product.colors[0].image
   );
 
+  const [selectedSize, setSelectedSize] =
+    useState("");
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -136,8 +139,17 @@ export default function ProductDetails({ product }: any) {
               Select Size
             </h3>
 
-            <select className="border border-gray-300 bg-white px-5 py-4 w-full text-black focus:outline-none focus:border-[#0A4834] transition">
-              <option>Select Size</option>
+            <select
+              value={selectedSize}
+              onChange={(e) =>
+                setSelectedSize(e.target.value)
+              }
+              className="border border-gray-300 bg-white px-5 py-4 w-full text-black"
+            >
+              <option value="">
+                Select Size
+              </option>
+
               <option>S</option>
               <option>M</option>
               <option>L</option>
@@ -148,7 +160,14 @@ export default function ProductDetails({ product }: any) {
           {/* BUTTONS */}
           <div className="space-y-4">
 
-           <AddToCart/>
+            <AddToCart
+              product={{
+                ...product,
+                slug: product.slug,
+              }}
+              selectedColor={selectedColor}
+              selectedSize={selectedSize}
+            />
 
             <button className="w-full border border-[#0A4834] text-[#0A4834] py-4 tracking-[0.2em] uppercase hover:bg-[#0A4834] hover:text-white transition duration-500">
               Buy Now

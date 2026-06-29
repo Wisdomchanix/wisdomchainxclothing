@@ -4,6 +4,7 @@ import { useState } from "react";
 import Navbar from "./components/navbar";
 import Collection from "./components/Collection";
 import NewArrivals from "./components/NewArrivals";
+import Footer from "./components/Footer";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -68,6 +69,7 @@ export default function Home() {
 
       <Collection searchQuery={searchQuery} />
       <NewArrivals />
+      <Footer/>
     </>
 
 
