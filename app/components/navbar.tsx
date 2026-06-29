@@ -51,7 +51,7 @@ export default function Navbar({ setSearchQuery }: any) {
           }`}
       >
         {/* LOGO */}
-        <Image src="/logo.png" alt="Wisdom Chainx" width={70} height={40} />
+        <Image src="/Logo.png" alt="Wisdom Chainx" width={70} height={40} />
 
         {/* DESKTOP MENU */}
         <div className="hidden md:flex items-center gap-10 text-white tracking-widest">
@@ -63,7 +63,7 @@ export default function Navbar({ setSearchQuery }: any) {
 
         {/* RIGHT SIDE */}
         <div className="flex items-center gap-4">
-
+  
           {/* DESKTOP SEARCH INPUT */}
           <form
             onSubmit={handleSearch}

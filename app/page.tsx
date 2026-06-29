@@ -19,8 +19,8 @@ export default function Home() {
         {/* Background Image */}
         <div className="absolute inset-0">
           <img
-            src="/old money asthetics.jpg"
-            alt="Luxury Estate"
+            src="/Old money asthetics.jpg"
+            alt="Wisdom Chainx"
             className="w-full h-full object-cover"
           />
 
