@@ -228,7 +228,7 @@ export default function Footer() {
 
       {/* BOTTOM */}
 
-      <section className="bg-green">
+      <section className="bg-white">
 
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-8">
 
@@ -276,7 +276,7 @@ export default function Footer() {
           <h1
             className="
               text-center
-              text-[#F5F1E8]
+              text-green
               uppercase
               whitespace-nowrap
               font-serif

@@ -25,11 +25,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <ClerkProvider>
       <html lang="en" className={`${playfair.variable} ${lato.variable}`}>
         <body>
-          <ClerkProvider>
             <CartProvider>
               {children}
             </CartProvider>
-          </ClerkProvider>
         </body>
       </html>
     </ClerkProvider>
